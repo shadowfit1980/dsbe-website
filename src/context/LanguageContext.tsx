@@ -62,6 +62,26 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     setMeta('meta[property="og:title"]', 'content', m.title)
     setMeta('meta[property="og:description"]', 'content', m.description)
     setMeta('meta[property="og:locale"]', 'content', m.locale)
+    setMeta('meta[property="og:url"]', 'content', `${window.location.origin}${import.meta.env.BASE_URL}`)
+    const canonical = document.querySelector('link[rel="canonical"]')
+    canonical?.setAttribute('href', `${window.location.origin}${import.meta.env.BASE_URL}`)
+    let schema = document.getElementById('dsbe-schema') as HTMLScriptElement | null
+    if (!schema) {
+      schema = document.createElement('script')
+      schema.id = 'dsbe-schema'
+      schema.type = 'application/ld+json'
+      document.head.appendChild(schema)
+    }
+    schema.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: m.title,
+      description: m.description,
+      url: `${window.location.origin}${import.meta.env.BASE_URL}`,
+      email: 'grants@dsbe-syria.org',
+      areaServed: 'Syria',
+      knowsLanguage: ['de', 'ar', 'en'],
+    })
   }, [lang, dir])
 
   const setLang = useCallback((next: Lang) => {

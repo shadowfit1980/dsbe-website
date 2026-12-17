@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUp, Facebook, Instagram, Linkedin, Mail, MapPin } from
 import { useLanguage } from '../context/LanguageContext'
 import { languages } from '../content'
 import type { Lang } from '../content'
+import { channelNote, feedbackLabel, pendingChannels, site, studioLabel } from '../lib/site'
 
 export function Footer() {
   const { t, lang, setLang, isRtl } = useLanguage()
@@ -12,9 +13,9 @@ export function Footer() {
   const [error, setError] = useState(false)
 
   const socials = [
-    { label: 'Facebook', href: 'https://www.facebook.com/', Icon: Facebook },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/', Icon: Linkedin },
-    { label: 'Instagram', href: 'https://www.instagram.com/', Icon: Instagram },
+    { label: 'Facebook', href: site.contact.facebook, Icon: Facebook },
+    { label: 'LinkedIn', href: site.contact.linkedin, Icon: Linkedin },
+    { label: 'Instagram', href: site.contact.instagram, Icon: Instagram },
   ]
 
   function subscribe(e: FormEvent<HTMLFormElement>) {
@@ -70,7 +71,7 @@ export function Footer() {
                 <Mail className="h-3.5 w-3.5" strokeWidth={1.4} aria-hidden="true" />
                 {t.footer.contact.email}
               </a>
-              <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.12em] text-sage/78">{t.footer.contact.phone}</p>
+               {site.contact.phone ? <a href={`tel:${site.contact.phone}`} className="mt-2 inline-block font-mono text-[9px] uppercase tracking-[0.12em] text-sage/78 hover:text-terracottaLight">{site.contact.phone}</a> : <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.12em] text-sage/60">{channelNote[lang]}</p>}
             </div>
           </div>
 
@@ -145,17 +146,14 @@ export function Footer() {
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
-                  {socials.map(({ label, href, Icon }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      aria-label={label}
-                      className="flex h-9 w-9 items-center justify-center border border-white/20 text-sage/72 transition-colors hover:border-terracotta hover:text-terracotta"
-                    >
+                  {socials.map(({ label, href, Icon }) => href ? (
+                    <a key={label} href={href} target="_blank" rel="noreferrer noopener" aria-label={label} className="flex h-9 w-9 items-center justify-center border border-white/20 text-sage/72 transition-colors hover:border-terracotta hover:text-terracotta">
                       <Icon className="h-3.5 w-3.5" strokeWidth={1.4} aria-hidden="true" />
                     </a>
+                  ) : (
+                    <span key={label} title={pendingChannels[lang]} aria-label={`${label} · ${pendingChannels[lang]}`} className="social-pending flex h-9 w-9 items-center justify-center border border-white/10 text-sage/35">
+                      <Icon className="h-3.5 w-3.5" strokeWidth={1.4} aria-hidden="true" />
+                    </span>
                   ))}
                   <span className="ms-2 font-mono text-[8px] uppercase tracking-[0.14em] text-sage/82">
                     {t.footer.socialTitle}
@@ -177,6 +175,10 @@ export function Footer() {
                     </button>
                   ))}
                 </div>
+              </div>
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                <a href="#feedback" className="link-underline inline-flex items-center gap-2 text-[11px] text-sage/82">{feedbackLabel[lang]}<ArrowRight className="h-3 w-3 rtl:-scale-x-100" /></a>
+                <a href="#studio" className="font-mono text-[8px] uppercase tracking-[0.14em] text-sage/55 hover:text-terracottaLight">{studioLabel[lang]}</a>
               </div>
             </div>
           </div>

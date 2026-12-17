@@ -8,6 +8,7 @@ import type { ProgramItem, ProgramStatus } from '../content/types'
 import { Drawer, Reveal, SectionHead, Cta } from './ui'
 import { visualCopy } from '../content/visual'
 import { imageSources } from '../content/images'
+import { evidenceLabel, targetLabel } from '../lib/site'
 
 const accents = ['#D96636', '#A9805B', '#5F7F6F', '#123527']
 
@@ -279,6 +280,11 @@ export function Programs() {
                   {program.title}
                 </h3>
                 <p className="mt-4 max-w-[64ch] text-[14px] leading-relaxed text-ink/72">{program.summary}</p>
+                <div className="mt-5 flex flex-wrap items-center gap-2 border-s-2 border-terracotta ps-3 text-[10px] leading-relaxed text-ink/62">
+                  <span className="font-mono uppercase tracking-[0.1em] text-terracottaInk">{evidenceLabel[lang]}</span>
+                  <span>·</span>
+                  <span>{targetLabel[lang]}</span>
+                </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4 border-y border-black/15 py-4">

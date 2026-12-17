@@ -14,6 +14,8 @@ import { Footer } from './components/Footer'
 import { ScrollProgress } from './components/ui'
 
 const FieldGallery = lazy(() => import('./components/FieldGallery').then((module) => ({ default: module.FieldGallery })))
+const Feedback = lazy(() => import('./components/Feedback').then((module) => ({ default: module.Feedback })))
+const EditorialStudio = lazy(() => import('./components/EditorialStudio').then((module) => ({ default: module.EditorialStudio })))
 
 export default function App() {
   return (
@@ -35,6 +37,10 @@ export default function App() {
           <Grants />
           <Transparency />
           <Updates />
+          <Suspense fallback={<div className="min-h-[700px] bg-forest" aria-hidden="true" />}>
+            <Feedback />
+            <EditorialStudio />
+          </Suspense>
         </main>
         <Footer />
       </SiteProvider>

@@ -32,8 +32,10 @@ site at `https://shadowfit1980.github.io/dsbe-website/`.
 src/
   App.tsx                 section composition
   components/             Nav, Hero, Mandate, Pillars, Programs, FieldGallery, SyriaMap,
-                          Grants, Transparency, Updates, Footer, shared ui.tsx
-  content/                de.ts, en.ts, ar.ts (full Copy), types.ts, images.ts, visual.ts
+                          Grants, Transparency, Updates, Feedback, EditorialStudio,
+                          Footer, shared ui.tsx
+  content/                de.ts, en.ts, ar.ts (full Copy), types.ts, images.ts,
+                          visual.ts, experience.ts, site.json
   context/                LanguageContext (persisted "dsbe-lang"), SiteContext
   index.css               design tokens, grid, form fields, slider, motion helpers
 public/downloads/         Foundation Profile, Registration Summary,
@@ -71,6 +73,13 @@ invisible LRM after `Q.T.R.` to keep bidirectional rendering correct.
   not autoplay. Its image drawer supports keyboard focus management and Escape.
 - Images are served locally with mobile and thumbnail WebP variants. The gallery
   is code-split from the initial application bundle.
+- Feedback includes clearly labelled demonstration reviews and a five-star form.
+  With an HTTPS endpoint added to `src/content/site.json`, feedback and partnership
+  enquiries can be acknowledged by a receiving service. Until then, both flows
+  prepare a local email and never claim delivery.
+- The Editorial Studio at `#studio` prepares the public contact links, phone number,
+  form endpoint and update data as a downloadable JSON file. It is intentionally a
+  local editing aid; publishing still happens through a reviewed GitHub commit.
 
 - Forms are front-end only: the inquiry form validates locally and composes a
   `mailto:` message for `grants@dsbe-syria.org`; nothing is transmitted by the site.

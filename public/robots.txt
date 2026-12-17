@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shadowfit1980.github.io/dsbe-website/sitemap.xml

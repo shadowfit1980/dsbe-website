@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext'
 import { images, imageSources } from '../content/images'
 import { GridLines, Reveal, SectionHead } from './ui'
 import { visualCopy } from '../content/visual'
+import { channelNote, pendingChannels, site } from '../lib/site'
 
 const visuals = [images.meeting, images.studyGroup, images.solar]
 const tagColors = ['#D96636', '#A9805B', '#5F7F6F']
@@ -29,10 +30,14 @@ export function Updates() {
 
         <a href={`${import.meta.env.BASE_URL}image-credits.html`} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 text-xs text-sage/85">{visualCopy[lang].shortNote}<ArrowUpRight className="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" /></a>
         <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3 lg:mt-8 lg:gap-8">
-          {t.updates.items.map((item, i) => (
+          {t.updates.items.map((item, i) => {
+            const managed = site.updates[i]
+            const title = managed?.title[lang] ?? item.title
+            const excerpt = managed?.body[lang] ?? item.excerpt
+            return (
             <Reveal key={item.title} delay={i * 0.08}>
               <a
-                href={item.href}
+                href={managed?.href ?? item.href}
                 className="group flex h-full flex-col border border-white/15 transition-colors duration-500 hover:border-white/35"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
@@ -50,9 +55,9 @@ export function Updates() {
                       className="px-2 py-1 font-mono text-[8px] uppercase tracking-[0.14em] text-alabaster"
                       style={{ backgroundColor: tagColors[i] }}
                     >
-                      {item.tag}
+                      {managed?.illustrative ? (lang === 'ar' ? 'محتوى توضيحي · بانتظار التوثيق' : lang === 'de' ? 'Beispielinhalt · Nachweise ausstehend' : 'Illustrative content · awaiting evidence') : item.tag}
                     </span>
-                    <span className="bg-obsidian/45 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.14em] text-alabaster/90 backdrop-blur-sm">{item.date}</span>
+                    <span className="bg-obsidian/45 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.14em] text-alabaster/90 backdrop-blur-sm">{managed?.date || item.date}</span>
                   </div>
                 </div>
 
@@ -61,9 +66,9 @@ export function Updates() {
                     {i === 0 ? 'FIELD DESK' : i === 1 ? 'PROGRAM NOTE' : 'PILOT LOG'}
                   </p>
                   <h3 className="mt-3 font-display text-[17px] font-medium leading-snug tracking-tight text-alabaster">
-                    {item.title}
+                    {title}
                   </h3>
-                  <p className="mt-3 text-[12.5px] leading-relaxed text-sage/78">{item.excerpt}</p>
+                  <p className="mt-3 text-[12.5px] leading-relaxed text-sage/78">{excerpt}</p>
                   <span className="mt-auto flex items-center gap-2 pt-6 font-mono text-[9px] uppercase tracking-[0.12em] text-sage/72 transition-colors group-hover:text-terracotta">
                     {t.updates.readMore}
                     <ArrowUpRight className="h-3 w-3 rtl:-scale-x-100" strokeWidth={1.5} aria-hidden="true" />
@@ -71,7 +76,8 @@ export function Updates() {
                 </div>
               </a>
             </Reveal>
-          ))}
+            )
+          })}
         </div>
 
         <Reveal className="mt-8">
@@ -89,16 +95,9 @@ export function Updates() {
 
             <div className="flex items-center gap-5">
               <span className="hidden font-mono text-[8px] uppercase tracking-[0.16em] text-sage/82 lg:block">@dsbe.syria</span>
-              <motion.a
-                href="https://www.facebook.com/"
-                target="_blank"
-                rel="noreferrer noopener"
-                whileHover={{ y: -2 }}
-                className="inline-flex min-h-[46px] items-center gap-2 bg-alabaster px-5 py-3 font-mono text-[9.5px] uppercase tracking-[0.12em] text-ink transition-colors hover:bg-terracotta hover:text-alabaster"
-              >
-                {t.updates.followCta}
-                <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" strokeWidth={1.5} aria-hidden="true" />
-              </motion.a>
+              {site.contact.facebook ? <motion.a href={site.contact.facebook} target="_blank" rel="noreferrer noopener" whileHover={{ y: -2 }} className="inline-flex min-h-[46px] items-center gap-2 bg-alabaster px-5 py-3 font-mono text-[9.5px] uppercase tracking-[0.12em] text-ink transition-colors hover:bg-terracotta hover:text-alabaster">
+                {t.updates.followCta}<ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" strokeWidth={1.5} aria-hidden="true" />
+              </motion.a> : <span className="inline-flex min-h-[46px] items-center gap-2 border border-white/20 px-5 py-3 font-mono text-[9.5px] uppercase tracking-[0.12em] text-sage/65" title={channelNote[lang]}>{pendingChannels[lang]}</span>}
             </div>
           </div>
         </Reveal>

@@ -15,6 +15,7 @@ import {
 import { useLanguage } from '../context/LanguageContext'
 import { useSite } from '../context/SiteContext'
 import { GridLines, Reveal, SectionHead } from './ui'
+import { emailLink, sendMessage } from '../lib/site'
 
 const pillarAccents = ['#D96636', '#A9805B', '#5F7F6F', '#123527']
 const budgetOptions = [
@@ -48,6 +49,7 @@ export function Grants() {
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
   const [mailto, setMailto] = useState('')
+  const [deliveryAccepted, setDeliveryAccepted] = useState(false)
   const formId = useId()
 
   const track = t.grants.tracks.find((tr) => tr.id === trackId) ?? t.grants.tracks[0]
@@ -87,7 +89,7 @@ export function Grants() {
     if (error) setError('')
   }
 
-  function submit(e: FormEvent<HTMLFormElement>) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!form.name.trim() || !form.email.trim() || !form.message.trim() || !form.consent) {
       setError(t.grants.form.required)
@@ -112,7 +114,14 @@ export function Grants() {
       '',
       form.message,
     ].join('\n')
-    setMailto(`mailto:grants@dsbe-syria.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`)
+    try {
+      const accepted = await sendMessage({ type: 'partnership-inquiry', ...form, selectedTrack, selectedPillar, language: lang })
+      setDeliveryAccepted(accepted)
+    } catch {
+      setError(lang === 'ar' ? 'تعذّر تأكيد الاستلام. احتفظ بنسخة من الطلب وأرسله بالبريد.' : lang === 'de' ? 'Der Empfang konnte nicht bestätigt werden. Speichern Sie eine Kopie und senden Sie per E-Mail.' : 'Receipt could not be confirmed. Keep a copy and send it by email.')
+      return
+    }
+    setMailto(emailLink(subject, body))
     setSuccess(true)
     window.setTimeout(() => {
       document.getElementById('inquiry-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -613,7 +622,7 @@ export function Grants() {
                     <CheckCircle2 className="h-6 w-6" strokeWidth={1.4} aria-hidden="true" />
                   </span>
                   <h3 className="mt-6 display-md text-ink">{t.grants.form.successTitle}</h3>
-                  <p className="mt-3 max-w-[50ch] text-[14px] leading-relaxed text-ink/68">{t.grants.form.successBody}</p>
+                   <p className="mt-3 max-w-[50ch] text-[14px] leading-relaxed text-ink/68">{deliveryAccepted ? (lang === 'ar' ? 'تم استلام الطلب عبر خدمة الإرسال المفعّلة. يمكنك الاحتفاظ بنسخة من الرسالة.' : lang === 'de' ? 'Die Anfrage wurde über den aktivierten Empfangsdienst angenommen. Sie können zusätzlich eine Kopie senden.' : 'The enquiry was accepted by the configured receiving service. You can also send yourself a copy.') : t.grants.form.successBody}</p>
                   <a
                     href={mailto}
                     className="mt-6 inline-flex min-h-[48px] items-center gap-3 bg-terracotta px-5 py-3 font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster transition-colors hover:bg-forest"

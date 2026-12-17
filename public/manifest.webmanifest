@@ -1,0 +1,11 @@
+{
+  "name": "Deutsche Stiftung für Bildung und Entwicklung",
+  "short_name": "DSBE Syria",
+  "start_url": "/dsbe-website/",
+  "scope": "/dsbe-website/",
+  "display": "standalone",
+  "background_color": "#101211",
+  "theme_color": "#123527",
+  "lang": "de",
+  "icons": []
+}

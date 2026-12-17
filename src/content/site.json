@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "contact": { "facebook": "", "instagram": "", "linkedin": "", "phone": "" },
+  "formEndpoint": "",
+  "updates": [
+    { "date": "10.11.2026", "illustrative": false, "href": "#transparency", "title": { "ar": "التسجيل والاختصاص الوطني", "de": "Registrierung und landesweites Mandat", "en": "Registration and nationwide mandate" }, "body": { "ar": "قرار التسجيل رقم 3185 Q.T.R. بتاريخ 10.11.2026. بيانات الاختصاص والجهة المنظمة متاحة في قسم الشفافية.", "de": "Registrierungsbescheid Nr. 3185 Q.T.R. vom 10.11.2026. Mandat und zuständige Behörde sind im Transparenzbereich aufgeführt.", "en": "Registration Decree No. 3185 Q.T.R., dated 10.11.2026. Mandate and issuing authority details are available in the transparency section." } },
+    { "date": "", "illustrative": true, "href": "#programs", "title": { "ar": "من الفكرة إلى ملف مشروع", "de": "Von der Idee zum Projektprofil", "en": "From an idea to a project profile" }, "body": { "ar": "مثال تحريري لعرض أهداف التدريب المهني. يُستبدل بخبر موثّق بعد اعتماد المشروع.", "de": "Redaktionelles Beispiel zu Ausbildungszielen, zu ersetzen durch belegte Nachrichten.", "en": "An editorial example of training goals, to be replaced with an evidenced project update." } },
+    { "date": "", "illustrative": true, "href": "#map", "title": { "ar": "الطاقة والأرض في برامجنا", "de": "Energie und Land in unseren Programmen", "en": "Energy and land in our programs" }, "body": { "ar": "مساحة توضيحية لأخبار الطاقة والزراعة. لا تعلن عن تنفيذ مشروع أو تحقيق نتائج.", "de": "Beispiel für Neuigkeiten zu Energie und Landwirtschaft, keine Meldung über erzielte Ergebnisse.", "en": "A sample space for energy and agriculture news. This does not announce project delivery or achieved results." } }
+  ]
+}
