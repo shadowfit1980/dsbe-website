@@ -249,6 +249,41 @@
   .hero-orbit { animation: orbit 100s linear infinite; }
   @keyframes orbit { to { transform: rotate(360deg); } }
 
+  .hero-arch {
+    border-radius: 50% 50% 0 0 / 24% 24% 0 0;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.22);
+  }
+
+  .hero-arch::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    inset: 14px;
+    border: 1px solid rgba(246, 244, 239, 0.38);
+    border-radius: inherit;
+    pointer-events: none;
+    transition: inset 0.7s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.5s ease;
+  }
+
+  .hero-arch:hover::after { inset: 20px; border-color: rgba(246, 244, 239, 0.62); }
+
+  .hero-photo-index {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .program-card,
+  .trust-card,
+  .feedback-form-shell {
+    transition: box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+  }
+
+  .program-card:hover,
+  .trust-card:hover,
+  .feedback-form-shell:hover {
+    box-shadow: 0 18px 50px rgba(16, 18, 17, 0.09);
+  }
+
   .section-rule::after {
     content: '';
     position: absolute;
@@ -307,6 +342,11 @@
     .program-card:hover .program-view,
     .program-card:focus-within .program-view { transform: translateY(0) rotate(0); }
     .gallery-thumb:hover img { transform: scale(1.08); }
+  }
+
+  @media (max-width: 639px) {
+    .hero-arch::after { inset: 8px; }
+    .hero-arch:hover::after { inset: 8px; }
   }
 }
 

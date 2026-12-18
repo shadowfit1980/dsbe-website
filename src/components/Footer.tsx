@@ -151,7 +151,7 @@ export function Footer() {
                       <Icon className="h-3.5 w-3.5" strokeWidth={1.4} aria-hidden="true" />
                     </a>
                   ) : (
-                    <span key={label} title={pendingChannels[lang]} aria-label={`${label} · ${pendingChannels[lang]}`} className="social-pending flex h-9 w-9 items-center justify-center border border-white/10 text-sage/35">
+                    <span key={label} role="img" title={pendingChannels[lang]} aria-label={`${label} · ${pendingChannels[lang]}`} className="social-pending flex h-9 w-9 items-center justify-center border border-white/10 text-sage/35">
                       <Icon className="h-3.5 w-3.5" strokeWidth={1.4} aria-hidden="true" />
                     </span>
                   ))}

@@ -108,7 +108,7 @@ export function Hero() {
             transition={{ duration: 1.2, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="relative order-2 mt-2 lg:col-span-5 lg:mt-0"
           >
-            <div className="hero-photo relative aspect-[4/4.4] max-h-[55vh] w-full overflow-hidden border border-white/20 lg:max-h-[49vh]">
+            <div className="hero-photo hero-arch relative aspect-[4/4.4] max-h-[55vh] w-full overflow-hidden border border-white/20 lg:max-h-[49vh]">
               <motion.img
                 src={`${import.meta.env.BASE_URL}images/${images.heroPrimary}`}
                 srcSet={imageSources(images.heroPrimary)}
@@ -122,6 +122,7 @@ export function Hero() {
                 height={1067}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/5 to-obsidian/25" />
+              <span className="hero-photo-index absolute end-4 top-1/2 z-[2] -translate-y-1/2 font-mono text-[9px] tracking-[0.2em] text-alabaster/72" aria-hidden="true">01 — 07</span>
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4">
                 <p className="max-w-[30ch] font-mono text-[9px] uppercase leading-relaxed tracking-[0.13em] text-alabaster/78">
                   {visual.heroCaption}
@@ -136,7 +137,7 @@ export function Hero() {
               </div>
             </div>
 
-            <div className="mt-3 grid grid-cols-[1.15fr_1fr] gap-3">
+            <div className="hero-thumbnails mt-3 grid grid-cols-[1.15fr_1fr] gap-3">
               {[{ src: images.classroom, index: 1 }, { src: images.heroDetail, index: 4 }].map((item, i) => (
                 <motion.a
                   key={item.src}

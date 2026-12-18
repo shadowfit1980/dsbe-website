@@ -79,7 +79,7 @@ export function Nav() {
         }`}
       >
         <div className="shell flex h-[76px] items-center justify-between gap-6">
-          <a href="#top" className="group flex items-center gap-3">
+          <a href="#top" aria-label={t.nav.home} className="group flex items-center gap-3">
             <span
               className={`relative flex h-10 w-10 shrink-0 items-center justify-center border transition-colors duration-500 ${
                 light ? 'border-white/30 group-hover:border-terracotta' : 'border-black/25 group-hover:border-terracotta'
